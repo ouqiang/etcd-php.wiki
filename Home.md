@@ -1,4 +1,4 @@
-### common header
+### response header
 
 ```protobuf
 message ResponseHeader {
