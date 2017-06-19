@@ -3,18 +3,17 @@
 
 ```php
 $client = new \Etcd\Client();
-$kv = $client->kv();
 ```
 
 ## put
 
 ```php
 <?php
-$kv->put('redis', '127.0.0.1:6379');
+$client->put('redis', '127.0.0.1:6379');
 
-$kv->put('redis', '127.0.0.1:6579', ['prev_kv' => true]);
+$client->put('redis', '127.0.0.1:6579', ['prev_kv' => true]);
 
-$kv->put('redis', '127.0.0.1:6579', ['lease' => 7587822882194199413])
+$client->put('redis', '127.0.0.1:6579', ['lease' => 7587822882194199413])
 ```
 
 ```protobuf
@@ -51,9 +50,9 @@ message PutResponse {
 
 ```php
 <?php
-$kv->get('redis');
+$client->get('redis');
 
-$kv->get('redis', ['range_end' => 'redisa']);
+$client->get('redis', ['range_end' => 'redisa']);
 ```
 
 ```protobuf
@@ -140,11 +139,11 @@ message RangeResponse {
 
 ```php
 <?php
-$kv->del('redis')
+$client->del('redis')
 
-$kv->del('redis', ['prev_kv' => true]);
+$client->del('redis', ['prev_kv' => true]);
 
-$kv->del('redis', ['range_end' => 'redisa']);
+$client->del('redis', ['range_end' => 'redisa']);
 ```
 
 ```protobuf
@@ -173,7 +172,7 @@ message DeleteRangeResponse {
 ```
 ## compaction
 ```php
-$kv->compaction(7);
+$client->compaction(7);
 ```
 ```protobuf
 // CompactionRequest compacts the key-value store up to a given revision. All superseded keys
