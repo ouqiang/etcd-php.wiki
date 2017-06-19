@@ -1,12 +1,11 @@
 # Auth-Role-User
 ```php
 $client = new \Etcd\Client();
-$auth = $client->auth();
 ```
 
-## Enable
+## AuthEnable
 ```php
-$auth->enable();
+$client->authEnable();
 ```
 
 ```protobuf
@@ -18,9 +17,9 @@ message AuthEnableResponse {
 }
 ```
 
-## Disable
+## AuthDisable
 ```php
-$auth->disable();
+$client->authDisable();
 ```
 
 ```protobuf
@@ -34,7 +33,7 @@ message AuthDisableResponse {
 
 ## Authenticate
 ```php
-$auth->authenticate('user', 'password');
+$client->authenticate('user', 'password');
 ```
 
 ```protobuf
@@ -52,7 +51,7 @@ message AuthenticateResponse {
 
 ## AddRole
 ```php
-$auth->addRole('admin');
+$client->addRole('admin');
 ```
 
 ```protobuf
@@ -70,7 +69,7 @@ message AuthRoleAddResponse {
 ## GetRole
 
 ```php
-$auth->getRole('admin');
+$client->getRole('admin');
 ```
 
 ```protobuf
@@ -89,7 +88,7 @@ message AuthRoleGetResponse {
 ## DeleteRole
 
 ```php
-$auth->deleteRole('admin');
+$client->deleteRole('admin');
 ```
 
 ```protobuf
@@ -105,7 +104,7 @@ message AuthRoleDeleteResponse {
 ## RoleList
 
 ```php
-$auth->roleList();
+$client->roleList();
 ```
 
 ```protobuf
@@ -122,7 +121,7 @@ message AuthRoleListResponse {
 
 ## AddUser
 ```php
-$auth->addUser('user', 'password');
+$client->addUser('user', 'password');
 ```
 
 ```protobuf
@@ -138,7 +137,7 @@ message AuthUserAddResponse {
 
 ## GetUser
 ```php
-$auth->getUser('root');
+$client->getUser('root');
 ```
 
 ```protobuf
@@ -155,7 +154,7 @@ message AuthUserGetResponse {
 
 ## DeleteUser
 ```php
-$auth->DeleteUser('root');
+$client->DeleteUser('root');
 ```
 
 ```protobuf
@@ -171,7 +170,7 @@ message AuthUserDeleteResponse {
 
 ## ChangeUserPassword
 ```php
-$auth->changeUserPassword('root', 'new password');
+$client->changeUserPassword('root', 'new password');
 ```
 
 ```protobuf
@@ -189,7 +188,7 @@ message AuthUserChangePasswordResponse {
 
 ## UserList
 ```php
-$auth->userList();
+$client->userList();
 ```
 
 ```protobuf
@@ -205,7 +204,7 @@ message AuthUserListResponse {
 
 ## GrantUserRole
 ```php
-$auth->grantUserRole('root', 'root')
+$client->grantUserRole('root', 'root')
 ```
 
 ```protobuf
@@ -223,7 +222,7 @@ message AuthUserGrantRoleResponse {
 
 ## RevokeUserRole
 ```php
-$auth->grantUserRole('root', 'root')
+$client->grantUserRole('root', 'root')
 ```
 
 ```protobuf
@@ -239,7 +238,7 @@ message AuthUserRevokeRoleResponse {
 
 ## GrantRolePermission
 ```php
-$auth->grantRolePermission('root', \Etcd\Auth::PERMISSION_READWRITE, 'redis')
+$client->grantRolePermission('root', \Etcd\Auth::PERMISSION_READWRITE, 'redis')
 ```
 
 ```protobuf
@@ -271,7 +270,7 @@ message AuthRoleGrantPermissionResponse {
 
 ## RevokeRolePermission
 ```php
-$auth->revokeRolePermission('root', 'redis')
+$client->revokeRolePermission('root', 'redis')
 ```
 
 ```protobuf
