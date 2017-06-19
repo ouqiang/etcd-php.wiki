@@ -238,7 +238,7 @@ message AuthUserRevokeRoleResponse {
 
 ## GrantRolePermission
 ```php
-$client->grantRolePermission('root', \Etcd\Auth::PERMISSION_READWRITE, 'redis')
+$client->grantRolePermission('root', \Etcd\Client::PERMISSION_READWRITE, 'redis')
 ```
 
 ```protobuf
