@@ -2,15 +2,14 @@
 
 ```php
 $client = new \Etcd\Client();
-$lease = $client->lease();
 ```
 
 ## grant 
 
 ```php
-$lease->grant(3600);
+$client->grant(3600);
 
-$lease->grant(3600, 7587822882194199413);
+$client->grant(3600, 7587822882194199413);
 ```
 
 ```protobuf
@@ -34,7 +33,7 @@ message LeaseGrantResponse {
 
 ## revoke
 ```php
-$lease->revoke(7587822882194199413);
+$client->revoke(7587822882194199413);
 ```
 
 ```protobuf
@@ -51,7 +50,7 @@ message LeaseRevokeResponse {
 ## keepAlive
 
 ```php
-$lease->keepAlive(7587822882194199413);
+$client->keepAlive(7587822882194199413);
 ```
 
 ```protobuf
@@ -72,7 +71,7 @@ message LeaseKeepAliveResponse {
 ## timeToLive
 
 ```php
-$lease->timeToLive(7587822882194199413);
+$client->timeToLive(7587822882194199413);
 ```
 
 ```protobuf
